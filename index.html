@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Foto</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            background-color: #f4f4f4;
+        }
+        input[type="file"] {
+            margin: 20px 0;
+        }
+        img {
+            max-width: 80%;
+            height: auto;
+            margin-top: 20px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 5px;
+            background-color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <h1>Upload Foto</h1>
+    <input type="file" id="fileInput" accept="image/*">
+    <div id="previewContainer">
+        <p>Foto akan muncul di sini setelah di-upload</p>
+    </div>
+
+    <script>
+        const fileInput = document.getElementById('fileInput');
+        const previewContainer = document.getElementById('previewContainer');
+
+        fileInput.addEventListener('change', function() {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    previewContainer.innerHTML = `<img src="${e.target.result}" alt="Preview Foto">`;
+                }
+                reader.readAsDataURL(file);
+            } else {
+                previewContainer.innerHTML = "<p>Foto akan muncul di sini setelah di-upload</p>";
+            }
+        });
+    </script>
+</body>
+</html>
